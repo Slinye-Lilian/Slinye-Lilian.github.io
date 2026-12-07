@@ -1,0 +1,6 @@
+# Exclude design drafts and reference screenshots from public GitHub Pages repo
+Reference/
+*.txt
+/*.jpg
+.DS_Store
+Thumbs.db

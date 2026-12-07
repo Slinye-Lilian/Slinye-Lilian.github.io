@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skyline Studio — ECE &amp; Visual Diary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="studio-stage" id="studioStage">
+    <!-- Atmospheric Translucent Overlay -->
+    <div class="stage-overlay" aria-hidden="true"></div>
+
+    <!-- Top & Bottom Lace Trim Borders (Unified from CSS_About me.txt) -->
+    <div class="lace-trim lace-top" aria-hidden="true"></div>
+    <div class="lace-trim lace-bottom" aria-hidden="true"></div>
+
+    <!-- Floating Hand-Drawn Crayon-Textured Flowers (Varied sizes + sway & rotation) -->
+    <div class="floating-flowers" aria-hidden="true">
+      <!-- Shared SVG Crayon / Oil-Pastel Paper-Tooth Texture Filters -->
+      <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+        <defs>
+          <filter id="crayonStroke" x="-15%" y="-15%" width="130%" height="130%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="3" seed="7" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="roughened" />
+            <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" seed="19" result="grain" />
+            <feColorMatrix in="grain" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -0.45 1.15" result="grainMask" />
+            <feComposite in="roughened" in2="grainMask" operator="in" />
+          </filter>
+          <filter id="crayonHeavy" x="-18%" y="-18%" width="136%" height="136%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.14" numOctaves="4" seed="11" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.8" xChannelSelector="R" yChannelSelector="G" result="roughened" />
+            <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="31" result="grain" />
+            <feColorMatrix in="grain" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -0.52 1.18" result="grainMask" />
+            <feComposite in="roughened" in2="grainMask" operator="in" />
+          </filter>
+          <!-- Delicate Crosshatch Lace Mesh Pattern for Hand-Drawn Bow -->
+          <pattern id="laceBowMesh" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+            <path d="M0 4 H8 M4 0 V8" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.72" />
+            <circle cx="4" cy="4" r="0.9" fill="#FFFFFF" fill-opacity="0.85" />
+          </pattern>
+        </defs>
+      </svg>
+
+      <!-- 1. Top-Left Hand-Drawn Flower (48px) -->
+      <svg class="lace-flower flower-1" viewBox="0 0 100 100" fill="none">
+        <g filter="url(#crayonStroke)" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M50 38 C40 22, 42 10, 51 11 C61 12, 62 24, 52 38" stroke-width="4.2" fill="rgba(255,255,255,0.14)" />
+          <path d="M60 44 C76 34, 88 37, 87 47 C86 57, 74 58, 59 49" stroke-width="4.2" fill="rgba(255,255,255,0.14)" />
+          <path d="M58 55 C72 70, 74 84, 64 87 C55 90, 49 77, 52 57" stroke-width="4.2" fill="rgba(255,255,255,0.14)" />
+          <path d="M44 56 C38 76, 30 88, 22 83 C14 78, 21 63, 40 53" stroke-width="4.2" fill="rgba(255,255,255,0.14)" />
+          <path d="M40 46 C22 46, 11 39, 14 29 C17 20, 31 25, 43 41" stroke-width="4.2" fill="rgba(255,255,255,0.14)" />
+          <path d="M45 48 C48 43, 55 44, 56 50 C57 56, 48 58, 45 52 Z" fill="#FFFFFF" stroke-width="3" />
+          <path d="M50 18 L50 28 M75 45 L66 47 M64 76 L58 67 M29 74 L36 65 M23 35 L33 40" stroke-width="2.2" opacity="0.8" />
+        </g>
+      </svg>
+
+      <!-- 2. Upper-Left Small Crayon Blossom (32px) -->
+      <svg class="lace-flower flower-2" viewBox="0 0 100 100" fill="none">
+        <g filter="url(#crayonStroke)" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M49 39 C41 21, 45 10, 53 12 C62 14, 60 27, 52 39" stroke-width="5.2" fill="rgba(255,255,255,0.18)" />
+          <path d="M59 45 C77 36, 89 41, 86 50 C83 59, 70 57, 58 49" stroke-width="5.2" fill="rgba(255,255,255,0.18)" />
+          <path d="M57 55 C70 72, 70 86, 60 88 C51 89, 48 75, 51 57" stroke-width="5.2" fill="rgba(255,255,255,0.18)" />
+          <path d="M44 55 C36 74, 26 85, 19 79 C13 73, 22 60, 41 52" stroke-width="5.2" fill="rgba(255,255,255,0.18)" />
+          <path d="M40 46 C22 44, 12 36, 16 27 C21 19, 34 26, 44 42" stroke-width="5.2" fill="rgba(255,255,255,0.18)" />
+          <circle cx="50" cy="49" r="6.5" fill="#FFFFFF" stroke-width="2" />
+        </g>
+      </svg>
+
+      <!-- 3. Top-Right Hand-Drawn Sketch Flower (72px) -->
+      <svg class="lace-flower flower-3" viewBox="0 0 100 100" fill="none">
+        <g filter="url(#crayonStroke)" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M49 38 C37 22, 40 8, 51 9 C62 10, 63 25, 53 38" stroke-width="3.8" fill="rgba(255,255,255,0.12)" />
+          <path d="M60 43 C77 31, 90 36, 88 47 C86 58, 72 59, 59 50" stroke-width="3.8" fill="rgba(255,255,255,0.12)" />
+          <path d="M58 55 C74 69, 77 85, 66 89 C55 92, 48 76, 51 57" stroke-width="3.8" fill="rgba(255,255,255,0.12)" />
+          <path d="M44 56 C38 77, 27 89, 19 82 C11 75, 20 60, 40 52" stroke-width="3.8" fill="rgba(255,255,255,0.12)" />
+          <path d="M40 46 C20 47, 9 37, 13 27 C17 17, 33 23, 44 41" stroke-width="3.8" fill="rgba(255,255,255,0.12)" />
+          <path d="M48 39 C44 26, 48 16, 53 17 C57 18, 56 29, 52 39" stroke-width="2" opacity="0.7" />
+          <path d="M59 45 C71 39, 80 42, 79 48 C78 53, 68 53, 59 49" stroke-width="2" opacity="0.7" />
+          <path d="M56 55 C66 67, 67 77, 62 79 C56 81, 51 70, 52 57" stroke-width="2" opacity="0.7" />
+          <path d="M45 55 C38 69, 30 76, 25 72 C20 68, 28 58, 41 53" stroke-width="2" opacity="0.7" />
+          <path d="M41 46 C27 44, 19 37, 22 31 C25 26, 36 31, 44 42" stroke-width="2" opacity="0.7" />
+          <path d="M44 49 C45 42, 54 41, 57 48 C59 55, 49 58, 44 52 Z" fill="#FFFFFF" stroke-width="2.5" />
+        </g>
+      </svg>
+
+      <!-- 4. Mid-Right Large Crayon Pastel Bloom (140px) -->
+      <svg class="lace-flower flower-4" viewBox="0 0 140 140" fill="none">
+        <g filter="url(#crayonHeavy)" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M68 53 C52 29, 55 10, 71 11 C87 12, 88 31, 74 53" stroke-width="4.2" fill="rgba(255,255,255,0.13)" />
+          <path d="M84 61 C109 44, 129 48, 127 64 C125 80, 104 82, 82 69" stroke-width="4.2" fill="rgba(255,255,255,0.13)" />
+          <path d="M81 77 C104 97, 108 121, 93 126 C78 131, 67 109, 71 80" stroke-width="4.2" fill="rgba(255,255,255,0.13)" />
+          <path d="M61 78 C52 108, 37 126, 25 117 C13 108, 26 86, 55 73" stroke-width="4.2" fill="rgba(255,255,255,0.13)" />
+          <path d="M55 64 C26 66, 11 52, 16 38 C22 23, 45 32, 60 57" stroke-width="4.2" fill="rgba(255,255,255,0.13)" />
+          <!-- Inner crayon petal shading lines -->
+          <path d="M68 48 C62 33, 65 21, 71 21 C76 21, 78 33, 73 48" stroke-width="2.4" opacity="0.72" />
+          <path d="M85 62 C100 54, 112 56, 112 63 C112 70, 98 71, 85 66" stroke-width="2.4" opacity="0.72" />
+          <path d="M78 79 C91 93, 93 107, 87 110 C80 113, 72 99, 73 81" stroke-width="2.4" opacity="0.72" />
+          <path d="M60 77 C51 94, 41 105, 35 101 C30 96, 39 82, 56 74" stroke-width="2.4" opacity="0.72" />
+          <path d="M55 62 C38 60, 27 52, 29 44 C32 37, 45 43, 58 58" stroke-width="2.4" opacity="0.72" />
+          <!-- Hand-drawn center ring & dot -->
+          <path d="M60 68 C61 57, 77 56, 80 67 C83 78, 66 83, 60 72 Z" stroke-width="3" fill="rgba(255,255,255,0.38)" />
+          <circle cx="70" cy="68" r="6" fill="#FFFFFF" />
+        </g>
+      </svg>
+
+      <!-- 5. Mid-Left Large Crayon Daisy Bloom (116px) -->
+      <svg class="lace-flower flower-5" viewBox="0 0 140 140" fill="none">
+        <g filter="url(#crayonHeavy)" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M69 54 C54 31, 58 13, 72 14 C86 15, 86 33, 74 54" stroke-width="4" fill="rgba(255,255,255,0.12)" />
+          <path d="M83 62 C106 46, 125 51, 123 66 C121 80, 101 81, 81 69" stroke-width="4" fill="rgba(255,255,255,0.12)" />
+          <path d="M80 77 C101 96, 104 118, 90 123 C76 127, 67 107, 71 79" stroke-width="4" fill="rgba(255,255,255,0.12)" />
+          <path d="M62 77 C53 105, 39 122, 28 113 C17 104, 29 84, 56 73" stroke-width="4" fill="rgba(255,255,255,0.12)" />
+          <path d="M56 64 C29 65, 15 52, 20 39 C26 25, 48 34, 61 57" stroke-width="4" fill="rgba(255,255,255,0.12)" />
+          <path d="M70 25 L71 45 M110 62 L90 65 M89 109 L77 88 M38 103 L53 84 M31 46 L52 58" stroke-width="2.4" opacity="0.78" />
+          <circle cx="70" cy="68" r="9.5" stroke-width="2.8" fill="rgba(255,255,255,0.45)" />
+          <circle cx="70" cy="68" r="4.5" fill="#FFFFFF" />
+        </g>
+      </svg>
+
+      <!-- 6. Bottom-Left Medium Crayon Flower (58px) -->
+      <svg class="lace-flower flower-6" viewBox="0 0 100 100" fill="none">
+        <g filter="url(#crayonStroke)" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M50 38 C39 21, 43 9, 52 11 C61 13, 62 26, 52 39" stroke-width="4.2" fill="rgba(255,255,255,0.16)" />
+          <path d="M60 44 C78 34, 89 39, 87 49 C84 58, 72 58, 59 50" stroke-width="4.2" fill="rgba(255,255,255,0.16)" />
+          <path d="M58 55 C72 71, 72 86, 62 88 C52 90, 48 75, 51 57" stroke-width="4.2" fill="rgba(255,255,255,0.16)" />
+          <path d="M44 55 C36 75, 27 87, 19 80 C12 74, 21 61, 41 53" stroke-width="4.2" fill="rgba(255,255,255,0.16)" />
+          <path d="M40 46 C21 45, 11 36, 15 27 C20 18, 33 25, 44 42" stroke-width="4.2" fill="rgba(255,255,255,0.16)" />
+          <path d="M45 49 C47 43, 55 43, 56 49 C57 55, 47 57, 45 51 Z" fill="#FFFFFF" stroke-width="2.2" />
+        </g>
+      </svg>
+
+      <!-- 7. Bottom-Right Small Crayon Flower (40px) -->
+      <svg class="lace-flower flower-7" viewBox="0 0 100 100" fill="none">
+        <g filter="url(#crayonStroke)" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M49 38 C40 22, 43 10, 52 11 C60 12, 60 25, 52 38" stroke-width="4.6" fill="rgba(255,255,255,0.15)" />
+          <path d="M59 44 C76 35, 88 40, 86 49 C83 58, 71 57, 58 49" stroke-width="4.6" fill="rgba(255,255,255,0.15)" />
+          <path d="M57 55 C70 71, 71 85, 61 87 C52 89, 48 75, 51 57" stroke-width="4.6" fill="rgba(255,255,255,0.15)" />
+          <path d="M44 55 C36 74, 27 85, 20 79 C13 73, 21 60, 41 52" stroke-width="4.6" fill="rgba(255,255,255,0.15)" />
+          <path d="M40 46 C22 45, 12 36, 16 27 C20 19, 33 25, 44 41" stroke-width="4.6" fill="rgba(255,255,255,0.15)" />
+          <circle cx="50" cy="49" r="5.5" fill="#FFFFFF" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Unified Header & Translucent Segmented Navigation -->
+    <header class="studio-header">
+      <h1 class="destination-heading">Choose a Destination</h1>
+      <nav class="nav-segmented" aria-label="Destination navigation">
+        <div class="nav-pill-indicator" id="navIndicator" aria-hidden="true"></div>
+        <button class="nav-tab is-active" type="button" data-page="about" aria-pressed="true">About Me</button>
+        <button class="nav-tab" type="button" data-page="home" aria-pressed="false">Home</button>
+        <button class="nav-tab" type="button" data-page="virtual" aria-pressed="false">Virtual Space</button>
+      </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="studio-main">
+      <!-- ==================== PAGE 1: ABOUT ME ==================== -->
+      <section class="page-view is-active" id="page-about" aria-labelledby="aboutHeading">
+        <article class="card-elevated about-card">
+          <div class="portrait-ring">
+            <img id="aboutAvatar" src="assets/avatar.jpg" alt="Hand-drawn studio portrait" />
+          </div>
+
+          <div class="about-title-group">
+            <p class="about-eyebrow" id="aboutEyebrow">ECE ENGINEER &amp; VISUAL CREATOR</p>
+            <h2 class="about-heading" id="aboutHeading">ECE &amp; Visual Diary</h2>
+          </div>
+
+          <p class="about-bio" id="aboutBio"></p>
+
+          <div class="discipline-badges" id="disciplineBadges" aria-label="Creative disciplines"></div>
+
+          <button class="btn-primary" id="browseWorksBtn" type="button">Browse Works</button>
+
+          <p class="about-quote" id="aboutQuote"></p>
+
+          <!-- Hand-Drawn Lacy Ribbon Bow (Bottom-Right Corner) -->
+          <svg class="floating-bow" viewBox="0 0 160 150" fill="none" aria-hidden="true">
+            <g filter="url(#crayonStroke)" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Left & Right Flowing Ribbon Tails -->
+              <path d="M74 64 C56 76, 40 94, 48 112 C54 126, 44 138, 34 143 L44 128 L56 141 C65 129, 68 112, 62 98 C57 86, 67 74, 80 68" fill="url(#laceBowMesh)" stroke-width="3.6" />
+              <path d="M88 64 C104 75, 114 91, 108 109 C104 120, 113 132, 126 138 L113 125 L103 139 C96 127, 94 110, 99 96 C103 84, 94 74, 82 68" fill="url(#laceBowMesh)" stroke-width="3.6" />
+              <!-- Left Loop -->
+              <path d="M74 52 C54 28, 22 24, 15 44 C10 60, 28 74, 52 67 C62 64, 70 59, 75 56" fill="url(#laceBowMesh)" stroke-width="4" />
+              <path d="M67 54 C48 44, 32 45, 30 52 C29 58, 46 61, 67 56" stroke-width="2.4" opacity="0.82" />
+              <!-- Right Loop -->
+              <path d="M88 52 C108 26, 141 24, 146 45 C150 62, 130 74, 106 67 C97 64, 89 59, 86 56" fill="url(#laceBowMesh)" stroke-width="4" />
+              <path d="M94 54 C113 43, 129 45, 131 52 C132 58, 115 61, 94 56" stroke-width="2.4" opacity="0.82" />
+              <!-- Center Hand-Drawn Knot -->
+              <path d="M72 48 C76 42, 86 42, 90 49 C93 57, 87 65, 79 65 C71 65, 68 56, 72 48 Z" fill="rgba(255,255,255,0.86)" stroke-width="3.4" />
+            </g>
+          </svg>
+        </article>
+      </section>
+
+      <!-- ==================== PAGE 2: HOME (PORTFOLIO) ==================== -->
+      <section class="page-view" id="page-home" aria-label="Portfolio showcase" hidden>
+        <div class="home-layout">
+          <div class="frame-bow-anchor frame-bow-home">
+            <div class="featured-banner" id="homeBanner">
+              <img class="banner-image" id="homeBannerImage" src="" alt="" />
+
+              <button class="glass-circle-btn banner-prev" id="homePrevWork" type="button" aria-label="Previous work">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+
+              <button class="glass-circle-btn banner-next" id="homeNextWork" type="button" aria-label="Next work">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+
+              <button class="banner-caption-pill" id="homeOpenDetail" type="button" title="Open work &amp; daily diary note">
+                <span id="homeBannerCaption"></span>
+              </button>
+            </div>
+
+            <!-- Hand-Drawn Lacy Ribbon Bow (Bottom-Right Corner) -->
+            <svg class="floating-bow" viewBox="0 0 160 150" fill="none" aria-hidden="true">
+              <g filter="url(#crayonStroke)" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M74 64 C56 76, 40 94, 48 112 C54 126, 44 138, 34 143 L44 128 L56 141 C65 129, 68 112, 62 98 C57 86, 67 74, 80 68" fill="url(#laceBowMesh)" stroke-width="3.6" />
+                <path d="M88 64 C104 75, 114 91, 108 109 C104 120, 113 132, 126 138 L113 125 L103 139 C96 127, 94 110, 99 96 C103 84, 94 74, 82 68" fill="url(#laceBowMesh)" stroke-width="3.6" />
+                <path d="M74 52 C54 28, 22 24, 15 44 C10 60, 28 74, 52 67 C62 64, 70 59, 75 56" fill="url(#laceBowMesh)" stroke-width="4" />
+                <path d="M67 54 C48 44, 32 45, 30 52 C29 58, 46 61, 67 56" stroke-width="2.4" opacity="0.82" />
+                <path d="M88 52 C108 26, 141 24, 146 45 C150 62, 130 74, 106 67 C97 64, 89 59, 86 56" fill="url(#laceBowMesh)" stroke-width="4" />
+                <path d="M94 54 C113 43, 129 45, 131 52 C132 58, 115 61, 94 56" stroke-width="2.4" opacity="0.82" />
+                <path d="M72 48 C76 42, 86 42, 90 49 C93 57, 87 65, 79 65 C71 65, 68 56, 72 48 Z" fill="rgba(255,255,255,0.86)" stroke-width="3.4" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="discipline-switcher">
+            <button class="switcher-arrow" id="prevDisciplineBtn" type="button" aria-label="Previous discipline">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="15,5 6,12 15,19"/></svg>
+            </button>
+            <span class="discipline-label" id="disciplineLabel">ALL WORKS</span>
+            <button class="switcher-arrow" id="nextDisciplineBtn" type="button" aria-label="Next discipline">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="9,5 18,12 9,19"/></svg>
+            </button>
+          </div>
+
+          <div class="thumbnail-dock" id="thumbnailDock" role="list" aria-label="Works thumbnail strip"></div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 3: VIRTUAL SPACE ==================== -->
+      <section class="page-view" id="page-virtual" aria-label="Virtual space gallery" hidden>
+        <div class="virtual-layout">
+          <div class="frame-bow-anchor frame-bow-virtual">
+            <div class="virtual-stage-glass">
+              <!-- Left Floating Vertical Glass Controls -->
+              <aside class="virtual-left-controls" aria-label="Card actions">
+                <button class="virtual-action-btn" id="virtualNoteBtn" type="button" title="Read or write daily note" aria-label="Daily diary note">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </button>
+                <button class="virtual-action-btn" id="virtualLikeBtn" type="button" title="Favorite this work" aria-label="Favorite work" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+                <button class="virtual-action-btn" id="virtualProfileBtn" type="button" title="View artist profile" aria-label="View artist profile">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </button>
+              </aside>
+
+              <!-- 3D Overlapping Stacked Card Fan -->
+              <div class="card-fan" id="virtualCardFan" aria-label="3D overlapping card gallery"></div>
+            </div>
+
+            <!-- Hand-Drawn Lacy Ribbon Bow (Bottom-Right Corner) -->
+            <svg class="floating-bow" viewBox="0 0 160 150" fill="none" aria-hidden="true">
+              <g filter="url(#crayonStroke)" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M74 64 C56 76, 40 94, 48 112 C54 126, 44 138, 34 143 L44 128 L56 141 C65 129, 68 112, 62 98 C57 86, 67 74, 80 68" fill="url(#laceBowMesh)" stroke-width="3.6" />
+                <path d="M88 64 C104 75, 114 91, 108 109 C104 120, 113 132, 126 138 L113 125 L103 139 C96 127, 94 110, 99 96 C103 84, 94 74, 82 68" fill="url(#laceBowMesh)" stroke-width="3.6" />
+                <path d="M74 52 C54 28, 22 24, 15 44 C10 60, 28 74, 52 67 C62 64, 70 59, 75 56" fill="url(#laceBowMesh)" stroke-width="4" />
+                <path d="M67 54 C48 44, 32 45, 30 52 C29 58, 46 61, 67 56" stroke-width="2.4" opacity="0.82" />
+                <path d="M88 52 C108 26, 141 24, 146 45 C150 62, 130 74, 106 67 C97 64, 89 59, 86 56" fill="url(#laceBowMesh)" stroke-width="4" />
+                <path d="M94 54 C113 43, 129 45, 131 52 C132 58, 115 61, 94 56" stroke-width="2.4" opacity="0.82" />
+                <path d="M72 48 C76 42, 86 42, 90 49 C93 57, 87 65, 79 65 C71 65, 68 56, 72 48 Z" fill="rgba(255,255,255,0.86)" stroke-width="3.4" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Active Virtual Card Metadata & Controls -->
+          <div class="virtual-meta-pill">
+            <button class="meta-arrow-btn" id="virtualPrevCard" type="button" aria-label="Previous card">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+
+            <div class="meta-center" id="virtualMetaOpen" role="button" tabindex="0" title="Click to view diary entry">
+              <img class="meta-mini-avatar" src="assets/avatar.jpg" alt="" />
+              <div class="meta-text-group">
+                <span class="meta-title" id="virtualMetaTitle"></span>
+                <span class="meta-subtitle" id="virtualMetaSubtitle"></span>
+              </div>
+            </div>
+
+            <button class="meta-arrow-btn" id="virtualNextCard" type="button" aria-label="Next card">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom-Right Ambient Controls (Visible on Home & Virtual Space) -->
+    <div class="bottom-right-controls">
+      <button class="glass-circle-btn is-hidden" id="addEntryTrigger" type="button" title="新增作品 / 日常笔记 (New Entry)" aria-label="Add new entry">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <button class="glass-circle-btn is-hidden" id="ambientPlayBtn" type="button" title="Toggle auto showcase" aria-label="Toggle auto showcase" aria-pressed="false">
+        <svg class="icon-play" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><polygon points="7,4 20,12 7,20"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== WORK & DAILY DIARY DETAIL MODAL ==================== -->
+  <div class="studio-modal-backdrop" id="detailModal" hidden>
+    <div class="studio-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="glass-circle-btn modal-close" id="closeDetailModal" type="button" aria-label="Close modal">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal-media-wrap">
+        <img id="modalImage" src="" alt="" />
+      </div>
+      <div class="modal-body">
+        <div class="modal-tags">
+          <span class="modal-tag" id="modalCollection"></span>
+          <span class="modal-date" id="modalDate"></span>
+        </div>
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <p class="modal-medium" id="modalMedium"></p>
+        <div class="modal-diary-box">
+          <label class="modal-diary-label" for="modalDiaryInput">Daily Studio Note / 日常笔记</label>
+          <textarea id="modalDiaryInput" rows="4"></textarea>
+        </div>
+        <div class="modal-footer-actions">
+          <button class="glass-pill-btn" id="modalLikeBtn" type="button">
+            <span class="heart-glyph">♡</span> <span id="modalLikeText">Favorite</span>
+          </button>
+          <button class="btn-primary modal-save-btn" id="saveDiaryBtn" type="button">Save Note</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADD NEW WORK / DIARY MODAL ==================== -->
+  <div class="studio-modal-backdrop" id="addModal" hidden>
+    <div class="studio-modal studio-modal-compact" role="dialog" aria-modal="true" aria-labelledby="addModalHeading">
+      <button class="glass-circle-btn modal-close" id="closeAddModal" type="button" aria-label="Close modal">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal-body full-width">
+        <h3 class="modal-title" id="addModalHeading">New Work &amp; Daily Entry</h3>
+        <form id="addEntryForm" class="add-entry-form">
+          <div class="form-row">
+            <label for="entryTitle">Title / 作品标题</label>
+            <input id="entryTitle" type="text" required placeholder="e.g. Morning Oscilloscope Sketch" />
+          </div>
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label for="entryCollection">Collection / 分类</label>
+              <select id="entryCollection">
+                <option value="ECE HARDWARE">ECE HARDWARE</option>
+                <option value="VISUAL DESIGN">VISUAL DESIGN</option>
+                <option value="PHOTOGRAPHY">PHOTOGRAPHY</option>
+                <option value="PAINTING">PAINTING</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="entryDate">Date / 日期</label>
+              <input id="entryDate" type="date" />
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="entryMedium">Medium or Tech Stack / 媒介与参数</label>
+            <input id="entryMedium" type="text" placeholder="e.g. KiCad · Gouache · 35mm Film" />
+          </div>
+          <div class="form-row">
+            <label for="entryImageFile">Upload Image / 上传本地图片（可选，不传则使用默认底图）</label>
+            <input id="entryImageFile" type="file" accept="image/*" />
+          </div>
+          <div class="form-row">
+            <label for="entryDiary">Daily Note / 今日随笔</label>
+            <textarea id="entryDiary" rows="3" placeholder="记录今天创作或实验时的想法..."></textarea>
+          </div>
+          <div class="modal-footer-actions">
+            <button class="glass-pill-btn" id="cancelAddModal" type="button">Cancel</button>
+            <button class="btn-primary modal-save-btn" type="submit">Publish to Studio</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

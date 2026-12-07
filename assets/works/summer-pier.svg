@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5DB7EA"/>
+      <stop offset="52%" stop-color="#8FD4F8"/>
+      <stop offset="100%" stop-color="#C6EBFD"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E8BC3"/>
+      <stop offset="48%" stop-color="#126E9E"/>
+      <stop offset="100%" stop-color="#0B476B"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D99B58"/>
+      <stop offset="50%" stop-color="#E7B174"/>
+      <stop offset="100%" stop-color="#C98845"/>
+    </linearGradient>
+    <filter id="gouache" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="paper" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" result="grain"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.06 0"/>
+    </filter>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1280" height="460" fill="url(#sky)"/>
+  <!-- Painterly Clouds -->
+  <g filter="url(#gouache)" fill="#FFFFFF" opacity="0.92">
+    <ellipse cx="180" cy="110" rx="160" ry="42"/>
+    <ellipse cx="290" cy="128" rx="110" ry="30"/>
+    <ellipse cx="640" cy="86" rx="190" ry="44"/>
+    <ellipse cx="770" cy="112" rx="125" ry="30"/>
+    <ellipse cx="1060" cy="145" rx="170" ry="38"/>
+    <ellipse cx="440" cy="215" rx="135" ry="26" opacity="0.72"/>
+    <ellipse cx="910" cy="240" rx="145" ry="24" opacity="0.75"/>
+  </g>
+
+  <!-- Distant Horizon & Ocean -->
+  <rect y="430" width="1280" height="290" fill="url(#sea)"/>
+  <g stroke="#9BE0FC" stroke-width="3" opacity="0.45" filter="url(#gouache)">
+    <line x1="60" y1="455" x2="360" y2="455"/>
+    <line x1="480" y1="472" x2="820" y2="472"/>
+    <line x1="910" y1="450" x2="1220" y2="450"/>
+    <line x1="180" y1="625" x2="540" y2="625"/>
+    <line x1="690" y1="650" x2="1120" y2="650"/>
+  </g>
+
+  <!-- Pier Pilings -->
+  <g fill="#123147">
+    <rect x="74" y="510" width="24" height="210"/>
+    <rect x="214" y="510" width="24" height="210"/>
+    <rect x="354" y="510" width="24" height="210"/>
+    <rect x="494" y="510" width="24" height="210"/>
+    <rect x="634" y="510" width="24" height="210"/>
+    <rect x="774" y="510" width="24" height="210"/>
+    <rect x="914" y="510" width="24" height="210"/>
+    <rect x="1054" y="510" width="24" height="210"/>
+    <rect x="1184" y="510" width="24" height="210"/>
+  </g>
+
+  <!-- Parasols & Lounge Chairs -->
+  <g filter="url(#gouache)">
+    <!-- Left Parasol -->
+    <line x1="250" y1="340" x2="250" y2="500" stroke="#334D5E" stroke-width="6"/>
+    <path d="M135 360 Q250 265 365 360 Z" fill="#F4FAFE"/>
+    <path d="M180 360 Q250 278 320 360 Z" fill="#AEDFF9"/>
+    <!-- Mid Parasol -->
+    <line x1="455" y1="325" x2="455" y2="500" stroke="#334D5E" stroke-width="6"/>
+    <path d="M350 345 Q455 255 560 345 Z" fill="#FFFFFF"/>
+    <path d="M400 345 Q455 270 510 345 Z" fill="#F6D58E"/>
+    <!-- Palm Leaves -->
+    <g fill="#2F7A52">
+      <path d="M620 440 Q560 330 490 315 Q570 355 610 445 Z"/>
+      <path d="M625 440 Q600 305 555 265 Q615 320 635 440 Z"/>
+      <path d="M635 440 Q645 290 670 250 Q665 325 645 440 Z"/>
+      <path d="M645 440 Q705 315 760 285 Q700 355 655 445 Z"/>
+      <path d="M650 445 Q730 375 780 370 Q710 405 655 450 Z"/>
+    </g>
+    <g fill="#429664" opacity="0.85">
+      <path d="M60 340 Q120 260 190 250 Q125 290 65 355 Z"/>
+      <path d="M40 300 Q110 210 175 190 Q115 245 45 320 Z"/>
+    </g>
+    <!-- Thatched Beach Hut -->
+    <rect x="740" y="340" width="260" height="160" fill="#47667A" opacity="0.85"/>
+    <rect x="765" y="375" width="210" height="125" fill="#1C394C"/>
+    <path d="M675 348 L870 155 L1075 348 Z" fill="#DFC0A8"/>
+    <path d="M700 348 L870 175 L1045 348 Z" fill="#C9A286" opacity="0.65"/>
+    <!-- White Closed Umbrellas on Right -->
+    <path d="M1110 485 L1128 280 L1146 485 Z" fill="#F2F8FC"/>
+    <path d="M1165 485 L1182 300 L1198 485 Z" fill="#DCEEF9"/>
+  </g>
+
+  <!-- Wooden Pier Deck & Railing -->
+  <rect y="485" width="1280" height="32" fill="url(#wood)"/>
+  <rect y="515" width="1280" height="10" fill="#1B394D"/>
+  <!-- Railing Posts & Rope -->
+  <g stroke="#334D5E" stroke-width="6">
+    <line x1="120" y1="430" x2="120" y2="488"/>
+    <line x1="300" y1="430" x2="300" y2="488"/>
+    <line x1="480" y1="430" x2="480" y2="488"/>
+    <line x1="660" y1="430" x2="660" y2="488"/>
+    <line x1="840" y1="430" x2="840" y2="488"/>
+    <line x1="1020" y1="430" x2="1020" y2="488"/>
+    <line x1="1200" y1="430" x2="1200" y2="488"/>
+  </g>
+  <g fill="none" stroke="#F0C79E" stroke-width="5" opacity="0.9">
+    <path d="M0 450 Q60 472 120 450 T300 450 T480 450 T660 450 T840 450 T1020 450 T1200 450 T1280 450"/>
+  </g>
+  <g fill="#FFFFFF">
+    <circle cx="120" cy="424" r="10"/>
+    <circle cx="480" cy="424" r="10"/>
+    <circle cx="840" cy="424" r="10"/>
+    <circle cx="1200" cy="424" r="10"/>
+  </g>
+
+  <!-- Subtle Canvas Grain -->
+  <rect width="1280" height="720" filter="url(#paper)" opacity="0.5"/>
+</svg>

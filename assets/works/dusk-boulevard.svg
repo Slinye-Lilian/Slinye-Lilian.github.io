@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+  <defs>
+    <linearGradient id="duskSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#223254"/>
+      <stop offset="32%" stop-color="#535D94"/>
+      <stop offset="62%" stop-color="#B97CA3"/>
+      <stop offset="84%" stop-color="#F1A79B"/>
+      <stop offset="100%" stop-color="#FAD4B0"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2D354F"/>
+      <stop offset="100%" stop-color="#141826"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF5D1" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#FFD28A" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFD28A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Twilight Sky -->
+  <rect width="900" height="820" fill="url(#duskSky)"/>
+
+  <!-- Soft Dusk Clouds -->
+  <g fill="#F8C8C4" opacity="0.32">
+    <ellipse cx="220" cy="310" rx="220" ry="26"/>
+    <ellipse cx="640" cy="240" rx="260" ry="30"/>
+    <ellipse cx="480" cy="430" rx="310" ry="22"/>
+  </g>
+
+  <!-- Distant Silhouetted Hills -->
+  <path d="M0 780 Q180 715 360 765 T720 755 T900 770 L900 840 L0 840 Z" fill="#2A314C"/>
+
+  <!-- Boulevard Road -->
+  <rect y="800" width="900" height="400" fill="url(#road)"/>
+  <!-- Perspective Road Markings & Tail-light Bokeh -->
+  <g fill="#FFFFFF" opacity="0.28">
+    <polygon points="444,815 456,815 466,1200 434,1200"/>
+  </g>
+  <g fill="#FF7E79" opacity="0.85">
+    <circle cx="330" cy="915" r="7"/>
+    <circle cx="352" cy="915" r="7"/>
+    <circle cx="520" cy="875" r="5"/>
+    <circle cx="536" cy="875" r="5"/>
+  </g>
+  <g fill="#FFE4A0" opacity="0.7">
+    <circle cx="240" cy="1010" r="10"/>
+    <circle cx="272" cy="1010" r="10"/>
+  </g>
+
+  <!-- Streetlamps & Warm Glow -->
+  <circle cx="215" cy="485" r="95" fill="url(#lampGlow)"/>
+  <circle cx="685" cy="545" r="80" fill="url(#lampGlow)"/>
+  <g stroke="#182032" stroke-width="7" fill="none">
+    <path d="M165 1080 L165 500 Q165 475 215 480"/>
+    <path d="M735 1080 L735 560 Q735 535 685 540"/>
+  </g>
+  <circle cx="215" cy="485" r="10" fill="#FFF7DC"/>
+  <circle cx="685" cy="545" r="9" fill="#FFF7DC"/>
+
+  <!-- Palm Tree Silhouettes -->
+  <g fill="#161D2E">
+    <!-- Left Tall Palm -->
+    <path d="M95 850 Q115 620 120 340 L134 340 Q130 620 120 850 Z"/>
+    <path d="M126 342 Q40 280 -10 330 Q65 315 126 346 Z"/>
+    <path d="M126 342 Q60 220 15 215 Q80 260 126 342 Z"/>
+    <path d="M126 342 Q155 205 225 195 Q175 260 130 342 Z"/>
+    <path d="M128 342 Q225 270 280 310 Q210 305 130 346 Z"/>
+    <path d="M128 344 Q210 365 255 430 Q190 385 128 350 Z"/>
+
+    <!-- Right Tall Palm -->
+    <path d="M810 860 Q790 640 775 370 L789 370 Q805 640 832 860 Z"/>
+    <path d="M782 372 Q685 310 625 355 Q710 345 782 376 Z"/>
+    <path d="M782 372 Q725 245 680 235 Q745 285 782 372 Z"/>
+    <path d="M782 372 Q825 235 895 235 Q835 290 785 372 Z"/>
+    <path d="M784 374 Q870 325 925 365 Q850 355 784 378 Z"/>
+  </g>
+</svg>
